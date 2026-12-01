@@ -1,0 +1,4 @@
+window.__COMA2_CONFIG__ = {
+  backendUrl: "${BACKEND_URL}",
+  adminPin: "${ADMIN_PIN}",
+};

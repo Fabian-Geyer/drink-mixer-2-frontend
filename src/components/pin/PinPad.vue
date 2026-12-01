@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
+import { getRuntimeConfig } from '@/lib/runtime-config'
 
 const props = defineProps<{ error?: boolean; length?: number }>()
 const emit = defineEmits<{ submit: [code: string] }>()
 
-const pinLength = props.length ?? (Number(import.meta.env.VITE_ADMIN_PIN?.length) || 4)
+const adminPin = getRuntimeConfig().adminPin ?? import.meta.env.VITE_ADMIN_PIN
+const pinLength = props.length ?? (Number(adminPin?.length) || 4)
 const digits = ref<string[]>([])
 const showError = ref(false)
 

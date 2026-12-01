@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUiStore } from '@/stores/ui'
+import { getRuntimeConfig } from '@/lib/runtime-config'
 import {
   Dialog,
   DialogContent,
@@ -27,7 +28,8 @@ watch(open, (isOpen) => {
 })
 
 function handleSubmit(code: string) {
-  if (code === import.meta.env.VITE_ADMIN_PIN) {
+  const adminPin = getRuntimeConfig().adminPin ?? import.meta.env.VITE_ADMIN_PIN
+  if (code === adminPin) {
     ui.pinUnlocked = true
     error.value = false
     const target = ui.pinGateTarget
